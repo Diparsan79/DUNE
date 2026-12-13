@@ -42,7 +42,9 @@ The movie facts come from [The Movie Database](https://www.themoviedb.org/) API.
    const TMDB_KEY = "YOUR_KEY_HERE";
    ``
 
-ai usage:
+## ai usage:
 AI was used only for the debugging process when the music player was not working properly , it helped with the js code which i copy pasted with no manual typing , and a bit of help in css properties.
 And you might see antigravity files in the hackatime , thats for when i was conversing with it to decide what kinda website to make , i did not use a single line of code which it randomly created when i was discussing what kinda things to put in the website :sob:
 other than that , its an complete original creation
+## Disclaimer
+This is a fanmade project and has no real affiliations with denis villeneuve's Dune: Part two
