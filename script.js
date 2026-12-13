@@ -191,9 +191,12 @@ function pick(n) {
 
 // reminder: add better finishing text later
 function finish() {
-  
+  let verdict = "You are water-fat. Back to Caladan with you.";
+  if (score === questions.length) verdict ="Lisan al-Gaib! You see the Golden Path clearly. Protect us!!";
+  else if (score >=10) verdict = "You walk like a Fremen. Shai-Hulud respects you";
+  else if (score >=5) verdict = "A promising off-worlder, though the desert still tests you. You need to larp better";
   box.innerHTML = `
-    <p class="result">You scored ${score} / ${questions.length}.</p>
+    <p class="result">You scored ${score} / ${questions.length}.<br><span style="font-size:1rem; color:#c9a97a;">${verdict}</span></p>
     <button onclick="restart()">Try again</button>`;
 }
 
