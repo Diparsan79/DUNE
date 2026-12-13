@@ -55,7 +55,6 @@ h2{
     text-transform: uppercase;
     color: #5b4636;
     text-align:center;
-    padding: 8px;
 }
 .poster img{
     width:100%;
@@ -171,4 +170,20 @@ footer a{
     font-style: italic;
     padding-left: 16px;
     border-left: 3px solid var(--accent);
+}
+
+#bgm-toggle {
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index: 10;
+    padding: 8px 14px;
+    font:inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.14rem;
+    text-transform: uppercase;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    cursor: pointer;
 }

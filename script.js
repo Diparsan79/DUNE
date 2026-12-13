@@ -203,3 +203,62 @@ function finish() {
 function restart() { i = 0; score = 0; show(); }
 show();
 
+// bgm
+const bgm = document.getElementById("bgm");
+const bgmBtn = document.getElementById("bgm-toggle");
+let userPaused = false;
+bgm.volume = 0.4;
+
+function updateBgmUI() {
+  const isPlaying = !bgm.paused;
+  bgmBtn.textContent = isPlaying ? "♪ Music: on" : "♪ Music: off";
+  bgmBtn.setAttribute("aria-pressed", String(isPlaying));
+}
+
+async function tryPlay() {
+  if (userPaused || !bgm.paused) return;
+  try {
+    await bgm.play();
+    updateBgmUI();
+    removeUnlockListeners();
+  } catch {
+    updateBgmUI();
+  }
+}
+
+function removeUnlockListeners() {
+  document.removeEventListener("pointerdown", unlockOnFirstGesture);
+  document.removeEventListener("keydown", unlockOnFirstGesture);
+  window.removeEventListener("scroll",  unlockOnScroll)
+
+}
+
+function unlockOnFirstGesture(e) {
+  if (e.target === bgmBtn) return;
+  tryPlay();
+}
+function unlockOnScroll() {
+  if (window.scrollY > 5) {
+    tryPlay();
+  }
+}
+
+// 1. Attempt immediate autoplay on load
+tryPlay();
+
+document.addEventListener("pointerdown", unlockOnFirstGesture);
+document.addEventListener("keydown", unlockOnFirstGesture);
+window.addEventListener("scroll",  unlockOnScroll)
+
+// 3. Toggle button lets the user pause or resume anytime
+bgmBtn.addEventListener("click", async () => {
+  if (bgm.paused) {
+    userPaused = false;
+    await tryPlay();
+  } else {
+    userPaused = true;
+    bgm.pause();
+    removeUnlockListeners();
+    updateBgmUI();
+  }
+});
